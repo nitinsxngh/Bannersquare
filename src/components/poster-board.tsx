@@ -246,6 +246,7 @@ export function PosterBoard({ products, isAuthenticated: initialAuthentication, 
     if (!board) return;
     const updateLayout = () => {
       const { width, height } = board.getBoundingClientRect();
+      if (width <= 0 || height <= 0) return;
       setPlacements(createBoardLayout(width, height, layoutProducts));
     };
     const observer = new ResizeObserver(updateLayout);

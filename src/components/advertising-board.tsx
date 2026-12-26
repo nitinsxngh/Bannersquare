@@ -16,6 +16,7 @@ export function AdvertisingBoard({ products, isAuthenticated, votedProductIds }:
     if (!board) return;
     const updateLayout = () => {
       const { width, height } = board.getBoundingClientRect();
+      if (width <= 0 || height <= 0) return;
       setPlacements(createBoardLayout(width, height, matchingAds));
     };
     const observer = new ResizeObserver(updateLayout);

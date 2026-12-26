@@ -63,8 +63,12 @@ function findFreeRegion(occupied: boolean[][], columns: number, rows: number, ti
 }
 
 export function createBoardLayout(width: number, height: number, ads: Advertisement[]): BoardPlacement[] {
-  const safeWidth = Math.max(1, width);
-  const safeHeight = Math.max(1, height);
+  // ResizeObserver can report a zero-sized board while a page is entering the
+  // viewport (notably during browser restore and responsive emulation). Avoid
+  // feeding NaN aspect ratios into the packing pass, which would drop every
+  // placement and leave the board looking empty.
+  const safeWidth = Number.isFinite(width) && width > 0 ? width : 1600;
+  const safeHeight = Number.isFinite(height) && height > 0 ? height : 900;
   const rankedAds = [...ads]
     .sort((a, b) => b.voteCount - a.voteCount || a.launchRank - b.launchRank || a.id.localeCompare(b.id))
     .slice(0, 30);
