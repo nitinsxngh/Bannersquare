@@ -1,5 +1,6 @@
 import nextEnv from '@next/env';
 import mysql from 'mysql2/promise';
+import { readFileSync } from 'node:fs';
 import { advertisements } from '../src/lib/ads.ts';
 import './setup-mysql.mjs';
 
@@ -13,6 +14,7 @@ const pool = mysql.createPool({
   database: decodeURIComponent(endpoint.pathname.replace(/^\//, '')),
   connectionLimit: 3,
   charset: 'utf8mb4',
+  ssl: process.env.MYSQL_SSL_CA ? { ca: readFileSync(process.env.MYSQL_SSL_CA, 'utf8') } : undefined,
 });
 
 try {

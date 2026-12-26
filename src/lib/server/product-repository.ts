@@ -1,7 +1,7 @@
 import 'server-only';
 import { type RowDataPacket } from 'mysql2/promise';
 import { advertisements, type Advertisement } from '@/lib/ads';
-import { mysqlQuery } from './mysql';
+import { mysqlExecute, mysqlQuery } from './mysql';
 
 export type ProductRecord = Advertisement & {
   name: string;
@@ -77,9 +77,44 @@ export type AccountSubmission = RowDataPacket & {
   id: string; product_name: string; company_name: string; tagline: string;
   status: 'pending_review' | 'active' | 'rejected'; created_at: string;
 };
+export type AccountOwnedProduct = RowDataPacket & {
+  id: string; name: string; company_name: string; tagline: string;
+  initials: string; vote_count: number; status: ProductRecord['status']; created_at: string;
+};
 
 export async function listAccountSubmissions(accountId: string): Promise<AccountSubmission[]> {
   return mysqlQuery<AccountSubmission[]>(
     'SELECT id, product_name, company_name, tagline, status, created_at FROM product_submissions WHERE owner_id = ? ORDER BY created_at DESC', [accountId],
   );
+}
+
+export async function listAccountProducts(accountId: string): Promise<AccountOwnedProduct[]> {
+  return mysqlQuery<AccountOwnedProduct[]>(
+    'SELECT id, name, company_name, tagline, initials, vote_count, status, created_at FROM products WHERE owner_id = ? ORDER BY launch_rank ASC, company_name ASC', [accountId],
+  );
+}
+
+export type EditableOwnedProduct = RowDataPacket & {
+  id: string; name: string; company_name: string; tagline: string; website: string | null;
+  category: string; description: string; status: ProductRecord['status'];
+};
+
+export type ProductListingEdits = {
+  name: string; companyName: string; tagline: string; website: string | null; category: string; description: string;
+};
+
+export async function getOwnedProduct(accountId: string, productId: string): Promise<EditableOwnedProduct | null> {
+  const rows = await mysqlQuery<EditableOwnedProduct[]>(
+    'SELECT id, name, company_name, tagline, website, category, description, status FROM products WHERE id = ? AND owner_id = ? LIMIT 1',
+    [productId, accountId],
+  );
+  return rows[0] ?? null;
+}
+
+export async function updateOwnedProduct(accountId: string, productId: string, edits: ProductListingEdits): Promise<boolean> {
+  const result = await mysqlExecute(
+    'UPDATE products SET name = ?, company_name = ?, tagline = ?, website = ?, category = ?, description = ? WHERE id = ? AND owner_id = ?',
+    [edits.name, edits.companyName, edits.tagline, edits.website, edits.category, edits.description, productId, accountId],
+  );
+  return result.affectedRows > 0;
 }

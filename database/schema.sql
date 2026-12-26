@@ -35,8 +35,11 @@ CREATE TABLE IF NOT EXISTS products (
   launch_source VARCHAR(80) NOT NULL DEFAULT 'Product Hunt',
   launch_snapshot_date DATE NULL,
   image_url VARCHAR(2048) NULL,
+  owner_id CHAR(36) NULL,
   created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-  KEY products_rank (status, vote_count, created_at, id)
+  KEY products_rank (status, vote_count, created_at, id),
+  KEY products_owner (owner_id),
+  CONSTRAINT products_owner_fk FOREIGN KEY (owner_id) REFERENCES accounts(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS product_votes (

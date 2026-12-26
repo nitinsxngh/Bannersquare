@@ -1,5 +1,6 @@
 import 'server-only';
-import mysql, { type Pool, type RowDataPacket } from 'mysql2/promise';
+import { readFileSync } from 'node:fs';
+import mysql, { type Pool, type ResultSetHeader, type RowDataPacket } from 'mysql2/promise';
 
 type MysqlGlobal = typeof globalThis & { bannersquarePool?: Pool; bannersquareSchema?: Promise<void> };
 const state = globalThis as MysqlGlobal;
@@ -40,8 +41,11 @@ const schema = [
     launch_source VARCHAR(80) NOT NULL DEFAULT 'Product Hunt',
     launch_snapshot_date DATE NULL,
     image_url VARCHAR(2048) NULL,
+    owner_id CHAR(36) NULL,
     created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    KEY products_rank (status, vote_count, created_at, id)
+    KEY products_rank (status, vote_count, created_at, id),
+    KEY products_owner (owner_id),
+    CONSTRAINT products_owner_fk FOREIGN KEY (owner_id) REFERENCES accounts(id) ON DELETE SET NULL
   ) ENGINE=InnoDB`,
   `CREATE TABLE IF NOT EXISTS product_votes (
     product_id VARCHAR(80) NOT NULL,
@@ -93,6 +97,7 @@ function getPool() {
       queueLimit: 0,
       enableKeepAlive: true,
       connectTimeout: 5000,
+      ssl: process.env.MYSQL_SSL_CA ? { ca: readFileSync(process.env.MYSQL_SSL_CA, 'utf8') } : undefined,
       dateStrings: true,
       charset: 'utf8mb4',
     });
@@ -104,6 +109,18 @@ export async function getMysqlPool() {
   const pool = getPool();
   state.bannersquareSchema ??= (async () => {
     for (const statement of schema) await pool.query(statement);
+    const [columns] = await pool.query<Array<RowDataPacket & { count: number }>>(
+      'SELECT COUNT(*) AS count FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = \'products\' AND COLUMN_NAME = \'owner_id\'',
+    );
+    if (Number(columns[0]?.count ?? 0) === 0) await pool.query('ALTER TABLE products ADD COLUMN owner_id CHAR(36) NULL');
+    const [indexes] = await pool.query<Array<RowDataPacket & { count: number }>>(
+      'SELECT COUNT(*) AS count FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = \'products\' AND INDEX_NAME = \'products_owner\'',
+    );
+    if (Number(indexes[0]?.count ?? 0) === 0) await pool.query('CREATE INDEX products_owner ON products (owner_id)');
+    const [constraints] = await pool.query<Array<RowDataPacket & { count: number }>>(
+      'SELECT COUNT(*) AS count FROM information_schema.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = \'products\' AND CONSTRAINT_NAME = \'products_owner_fk\'',
+    );
+    if (Number(constraints[0]?.count ?? 0) === 0) await pool.query('ALTER TABLE products ADD CONSTRAINT products_owner_fk FOREIGN KEY (owner_id) REFERENCES accounts(id) ON DELETE SET NULL');
   })().catch((error: unknown) => {
     state.bannersquareSchema = undefined;
     throw error;
@@ -116,6 +133,12 @@ export async function mysqlQuery<T extends RowDataPacket[]>(sql: string, values:
   const pool = await getMysqlPool();
   const [rows] = await pool.execute<T>(sql, values as never[]);
   return rows;
+}
+
+export async function mysqlExecute(sql: string, values: unknown[] = []) {
+  const pool = await getMysqlPool();
+  const [result] = await pool.execute<ResultSetHeader>(sql, values as never[]);
+  return result;
 }
 
 export async function checkMysqlConnection() {
