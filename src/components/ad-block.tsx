@@ -18,19 +18,19 @@ export function AdBlock({ placement, isAuthenticated, initiallyVoted }: AdBlockP
 
   return (
     <article
-      className={`ad-block ad-block--${ad.theme} ${compact ? 'ad-block--compact' : ''} ${role ? `ad-block--${role}` : ''}`}
+      className={`board-tile board-tile--${ad.theme} ${compact ? 'board-tile--compact' : ''} ${role ? `board-tile--${role}` : ''}`}
       style={style}
       aria-label={`${ad.companyName}, ${ad.voteCount} votes`}
     >
-      {ad.imageUrl && <Image className="ad-block-image" src={`${ad.imageUrl}?auto=format&fit=crop&w=1200&h=1200`} alt="" aria-hidden="true" fill sizes="(max-width: 700px) 50vw, 25vw" unoptimized />}
-      <Link className="ad-block-link" href={`/products/${ad.id}`} aria-label={`View ${ad.companyName} product details`} />
+      {ad.imageUrl && <Image className="board-tile-image" src={`${ad.imageUrl}?auto=format&fit=crop&w=1200&h=1200`} alt="" aria-hidden="true" fill sizes="(max-width: 700px) 50vw, 25vw" unoptimized />}
+      <Link className="board-tile-link" href={`/products/${ad.id}`} aria-label={`View ${ad.companyName} product details`} />
       {role === 'top' && <span className="top-spot">Top spot</span>}
-      <div className="ad-copy">
-        <h2 className="ad-name">{ad.companyName}</h2>
-        <p className="ad-tagline">{ad.tagline}</p>
+      <div className="tile-copy">
+        <h2 className="tile-name">{ad.companyName}</h2>
+        <p className="tile-tagline">{ad.tagline}</p>
         <ProductVoteButton productId={ad.id} productName={ad.companyName} voteCount={ad.voteCount} isAuthenticated={isAuthenticated} initiallyVoted={initiallyVoted} compact={compact} />
       </div>
-      {!compact && <span className="ad-logo" aria-hidden="true">{ad.initials}</span>}
+      {!compact && <span className="tile-mark" aria-hidden="true">{ad.initials}</span>}
     </article>
   );
 }

@@ -285,7 +285,7 @@ export function HeaderSearch() {
                   onMouseDown={(event) => { event.preventDefault(); selectProduct(product); }}
                   onMouseEnter={() => setHighlighted(index)}
                 >
-                  <span className={`search-result-avatar ad-block--${product.theme}`} aria-hidden="true">
+                  <span className={`search-result-avatar board-tile--${product.theme}`} aria-hidden="true">
                     {product.imageUrl
                       ? <Image className="search-result-avatar-img" src={`${product.imageUrl}${product.imageUrl.includes('?') ? '&' : '?'}auto=format&fit=crop&w=96&h=96`} alt="" fill sizes="36px" unoptimized />
                       : product.initials}

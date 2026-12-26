@@ -20,7 +20,7 @@ body { min-height: 100vh; overflow-x: hidden; background: #f7f8f2; }
   background-image: radial-gradient(#bdc7b7 .65px, transparent .65px);
   background-size: 11px 11px;
 }
-.ad-block {
+.board-tile {
   position: absolute;
   display: flex;
   align-items: flex-end;
@@ -32,75 +32,75 @@ body { min-height: 100vh; overflow-x: hidden; background: #f7f8f2; }
   container-type: size;
   isolation: isolate;
 }
-.ad-block::after {
+.board-tile::after {
   position: absolute;
   z-index: -1;
   inset: 0;
   background: linear-gradient(0deg, rgb(6 17 17 / 82%), rgb(6 17 17 / 13%) 72%);
   content: "";
 }
-.ad-block-image { z-index: -2; object-fit: cover; transition: transform 240ms ease; }
-.ad-block:hover .ad-block-image { transform: scale(1.035); }
-.ad-copy { min-width: 0; max-width: calc(100% - 32px); }
-.ad-name, .ad-tagline, .ad-bid { overflow: hidden; margin: 0; text-overflow: ellipsis; white-space: nowrap; }
-.ad-name { font-size: clamp(9px, 2.5cqw, 28px); font-weight: 700; line-height: 1.08; letter-spacing: -.04em; }
-.ad-tagline { margin-top: 4px; font-size: clamp(7px, 1.2cqw, 16px); opacity: .83; }
-.ad-bid { display: flex; align-items: baseline; gap: 5px; margin-top: 7px; font-size: clamp(8px, 1.3cqw, 16px); font-weight: 700; }
-.ad-bid span { font-size: .72em; font-weight: 500; letter-spacing: .035em; opacity: .76; text-transform: uppercase; }
-.ad-spot-button { display: inline-flex; max-width: 100%; align-items: center; gap: clamp(4px, .8cqw, 9px); overflow: hidden; margin-top: 7px; padding: clamp(3px, .55cqw, 7px) clamp(5px, .9cqw, 10px); border: 1px solid rgb(255 255 255 / 38%); border-radius: 4px; background: rgb(255 255 255 / 10%); color: #fff; cursor: pointer; font: inherit; font-size: clamp(7px, 1.1cqw, 12px); font-weight: 700; line-height: 1.1; white-space: nowrap; }
-.ad-spot-button strong { font-size: 1.1em; }.ad-spot-button:hover { background: rgb(255 255 255 / 23%); }.ad-spot-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.ad-logo { position: absolute; right: clamp(5px, 2cqw, 22px); bottom: clamp(5px, 2cqw, 22px); display: grid; width: clamp(20px, 10cqw, 68px); height: clamp(20px, 10cqw, 68px); place-items: center; border: 1px solid rgb(255 255 255 / 55%); border-radius: 50%; background: rgb(255 255 255 / 10%); font-size: clamp(10px, 4cqw, 30px); font-weight: 700; }
+.board-tile-image { z-index: -2; object-fit: cover; transition: transform 240ms ease; }
+.board-tile:hover .board-tile-image { transform: scale(1.035); }
+.tile-copy { min-width: 0; max-width: calc(100% - 32px); }
+.tile-name, .tile-tagline, .tile-bid { overflow: hidden; margin: 0; text-overflow: ellipsis; white-space: nowrap; }
+.tile-name { font-size: clamp(9px, 2.5cqw, 28px); font-weight: 700; line-height: 1.08; letter-spacing: -.04em; }
+.tile-tagline { margin-top: 4px; font-size: clamp(7px, 1.2cqw, 16px); opacity: .83; }
+.tile-bid { display: flex; align-items: baseline; gap: 5px; margin-top: 7px; font-size: clamp(8px, 1.3cqw, 16px); font-weight: 700; }
+.tile-bid span { font-size: .72em; font-weight: 500; letter-spacing: .035em; opacity: .76; text-transform: uppercase; }
+.tile-action { display: inline-flex; max-width: 100%; align-items: center; gap: clamp(4px, .8cqw, 9px); overflow: hidden; margin-top: 7px; padding: clamp(3px, .55cqw, 7px) clamp(5px, .9cqw, 10px); border: 1px solid rgb(255 255 255 / 38%); border-radius: 4px; background: rgb(255 255 255 / 10%); color: #fff; cursor: pointer; font: inherit; font-size: clamp(7px, 1.1cqw, 12px); font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.tile-action strong { font-size: 1.1em; }.tile-action:hover { background: rgb(255 255 255 / 23%); }.tile-action:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tile-mark { position: absolute; right: clamp(5px, 2cqw, 22px); bottom: clamp(5px, 2cqw, 22px); display: grid; width: clamp(20px, 10cqw, 68px); height: clamp(20px, 10cqw, 68px); place-items: center; border: 1px solid rgb(255 255 255 / 55%); border-radius: 50%; background: rgb(255 255 255 / 10%); font-size: clamp(10px, 4cqw, 30px); font-weight: 700; }
 .top-spot { position: absolute; top: clamp(5px, 2cqw, 20px); right: clamp(5px, 2cqw, 20px); padding: 6px 11px; border-radius: 20px; background: rgb(255 255 255 / 22%); font-size: clamp(7px, 1.2cqw, 12px); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.ad-block--compact { padding: clamp(3px, 1cqw, 9px); }
-.ad-block--compact .ad-copy { max-width: 100%; }
-.ad-block--compact .ad-name { font-size: clamp(7px, 10cqw, 15px); }
-.ad-block--compact .ad-tagline { display: none; }
-.ad-block--compact .ad-bid { display: block; margin-top: 4px; font-size: clamp(7px, 8cqw, 12px); }
-.ad-block--compact .ad-bid span { display: none; }
-.ad-block--compact .ad-spot-button { gap: 3px; margin-top: 3px; padding: 2px 5px; font-size: clamp(6px, 6cqw, 9px); }
-.ad-block--compact .ad-logo { display: none; }
-.ad-block--top { z-index: 1; }
-.ad-block--second, .ad-block--third { z-index: 1; }
-.ad-block--kinfield { background: linear-gradient(155deg, #6a8667, #20322c); }
-.ad-block--morrow { background: linear-gradient(155deg, #b87858, #302927); }
-.ad-block--form-field { background: linear-gradient(155deg, #596e79, #17262b); }
-.ad-block--goodside { background: linear-gradient(155deg, #b28c4f, #292a22); }
-.ad-block--roam { background: linear-gradient(155deg, #737f56, #1e2b27); }
-.ad-block--common-hours { background: linear-gradient(155deg, #82655f, #242528); }
-.ad-block--sunroom { background: linear-gradient(155deg, #be7d60, #2f2826); }
-.ad-block--moss { background: linear-gradient(155deg, #737b6d, #1e2b2a); }
-.ad-block--saturday { background: linear-gradient(155deg, #657e81, #1b2b2c); }
-.ad-block--lune { background: linear-gradient(155deg, #9b7181, #28252d); }
-.ad-block--terra { background: linear-gradient(155deg, #987d58, #242820); }
-.ad-block--elsewhere { background: linear-gradient(155deg, #7f7791, #222834); }
-.ad-block--fieldnote { background: linear-gradient(155deg, #688372, #192b2b); }
-.ad-block--good-form { background: linear-gradient(155deg, #9b7559, #292623); }
-.ad-block--pollen { background: linear-gradient(155deg, #8c9a63, #1f3028); }
-.ad-block--sunday { background: linear-gradient(155deg, #77908e, #1c2d30); }
-.ad-block--current { background: linear-gradient(155deg, #7b8295, #222733); }
-.ad-block--brightland { background: linear-gradient(155deg, #b28058, #302720); }
-.ad-block--north-pine { background: linear-gradient(155deg, #687d69, #1b2b29); }
-.ad-block--mellow { background: linear-gradient(155deg, #b38478, #30272a); }
-.ad-block--kin-studio { background: linear-gradient(155deg, #807c94, #232733); }
-.ad-block--daybreak { background: linear-gradient(155deg, #bd925d, #2a2922); }
-.ad-block--wilder { background: linear-gradient(155deg, #6e8965, #1a2c27); }
-.ad-block--small-hours { background: linear-gradient(155deg, #927b6e, #282a2b); }
-.ad-block--kindred { background: linear-gradient(155deg, #718397, #1b2c35); }
-.ad-block--open-house { background: linear-gradient(155deg, #a27970, #2a272a); }
-.ad-block--blue-hour { background: linear-gradient(155deg, #647f91, #1a2931); }
-.ad-block--good-ritual { background: linear-gradient(155deg, #90875f, #272a23); }
-.ad-block--slowmade { background: linear-gradient(155deg, #7d8c73, #1d2b2a); }
-.ad-block--new-leaf { background: linear-gradient(155deg, #78947c, #1b2d2c); }
+.board-tile--compact { padding: clamp(3px, 1cqw, 9px); }
+.board-tile--compact .tile-copy { max-width: 100%; }
+.board-tile--compact .tile-name { font-size: clamp(7px, 10cqw, 15px); }
+.board-tile--compact .tile-tagline { display: none; }
+.board-tile--compact .tile-bid { display: block; margin-top: 4px; font-size: clamp(7px, 8cqw, 12px); }
+.board-tile--compact .tile-bid span { display: none; }
+.board-tile--compact .tile-action { gap: 3px; margin-top: 3px; padding: 2px 5px; font-size: clamp(6px, 6cqw, 9px); }
+.board-tile--compact .tile-mark { display: none; }
+.board-tile--top { z-index: 1; }
+.board-tile--second, .board-tile--third { z-index: 1; }
+.board-tile--kinfield { background: linear-gradient(155deg, #6a8667, #20322c); }
+.board-tile--morrow { background: linear-gradient(155deg, #b87858, #302927); }
+.board-tile--form-field { background: linear-gradient(155deg, #596e79, #17262b); }
+.board-tile--goodside { background: linear-gradient(155deg, #b28c4f, #292a22); }
+.board-tile--roam { background: linear-gradient(155deg, #737f56, #1e2b27); }
+.board-tile--common-hours { background: linear-gradient(155deg, #82655f, #242528); }
+.board-tile--sunroom { background: linear-gradient(155deg, #be7d60, #2f2826); }
+.board-tile--moss { background: linear-gradient(155deg, #737b6d, #1e2b2a); }
+.board-tile--saturday { background: linear-gradient(155deg, #657e81, #1b2b2c); }
+.board-tile--lune { background: linear-gradient(155deg, #9b7181, #28252d); }
+.board-tile--terra { background: linear-gradient(155deg, #987d58, #242820); }
+.board-tile--elsewhere { background: linear-gradient(155deg, #7f7791, #222834); }
+.board-tile--fieldnote { background: linear-gradient(155deg, #688372, #192b2b); }
+.board-tile--good-form { background: linear-gradient(155deg, #9b7559, #292623); }
+.board-tile--pollen { background: linear-gradient(155deg, #8c9a63, #1f3028); }
+.board-tile--sunday { background: linear-gradient(155deg, #77908e, #1c2d30); }
+.board-tile--current { background: linear-gradient(155deg, #7b8295, #222733); }
+.board-tile--brightland { background: linear-gradient(155deg, #b28058, #302720); }
+.board-tile--north-pine { background: linear-gradient(155deg, #687d69, #1b2b29); }
+.board-tile--mellow { background: linear-gradient(155deg, #b38478, #30272a); }
+.board-tile--kin-studio { background: linear-gradient(155deg, #807c94, #232733); }
+.board-tile--daybreak { background: linear-gradient(155deg, #bd925d, #2a2922); }
+.board-tile--wilder { background: linear-gradient(155deg, #6e8965, #1a2c27); }
+.board-tile--small-hours { background: linear-gradient(155deg, #927b6e, #282a2b); }
+.board-tile--kindred { background: linear-gradient(155deg, #718397, #1b2c35); }
+.board-tile--open-house { background: linear-gradient(155deg, #a27970, #2a272a); }
+.board-tile--blue-hour { background: linear-gradient(155deg, #647f91, #1a2931); }
+.board-tile--good-ritual { background: linear-gradient(155deg, #90875f, #272a23); }
+.board-tile--slowmade { background: linear-gradient(155deg, #7d8c73, #1d2b2a); }
+.board-tile--new-leaf { background: linear-gradient(155deg, #78947c, #1b2d2c); }
 @container (max-width: 120px) {
-  .ad-tagline { display: none; }
-  .ad-name { font-size: clamp(7px, 12cqw, 14px); }
-  .ad-bid { display: block; margin-top: 4px; font-size: clamp(7px, 10cqw, 12px); }
-  .ad-bid span, .ad-logo { display: none; }
+  .tile-tagline { display: none; }
+  .tile-name { font-size: clamp(7px, 12cqw, 14px); }
+  .tile-bid { display: block; margin-top: 4px; font-size: clamp(7px, 10cqw, 12px); }
+  .tile-bid span, .tile-mark { display: none; }
 }
 @container (max-width: 58px) {
-  .ad-block { padding: 3px; }
-  .ad-name { font-size: clamp(6px, 13cqw, 8px); }
-  .ad-bid { font-size: clamp(6px, 11cqw, 7px); }
+  .board-tile { padding: 3px; }
+  .tile-name { font-size: clamp(6px, 13cqw, 8px); }
+  .tile-bid { font-size: clamp(6px, 11cqw, 7px); }
 .top-spot { padding: 2px 4px; font-size: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -157,8 +157,8 @@ body, .board-shell, .board, .products-page, .product-form-page, .site-header { b
 .site-header { border-bottom-color: var(--line); }
 .site-header { position: sticky; top: 0; z-index: 100; }
 .brand-icon, .profile-avatar { background-color: #30483a; }
-.ad-block::after { background: none; }
-.ad-block--kinfield { background: #49654e; }.ad-block--morrow { background: #925b42; }.ad-block--form-field { background: #425b68; }.ad-block--goodside { background: #8a6e38; }.ad-block--roam { background: #566346; }.ad-block--common-hours { background: #65524e; }.ad-block--sunroom { background: #9e654f; }.ad-block--moss { background: #58645b; }.ad-block--saturday { background: #4e696c; }.ad-block--lune { background: #765464; }.ad-block--terra { background: #756243; }.ad-block--elsewhere { background: #5e586f; }.ad-block--fieldnote { background: #4b6758; }.ad-block--good-form { background: #806147; }.ad-block--pollen { background: #687546; }.ad-block--sunday { background: #547170; }.ad-block--current { background: #5c6278; }.ad-block--brightland { background: #906746; }.ad-block--north-pine { background: #526755; }.ad-block--mellow { background: #805d58; }.ad-block--kin-studio { background: #645f78; }.ad-block--daybreak { background: #8c6c3c; }.ad-block--wilder { background: #526d4c; }.ad-block--small-hours { background: #756357; }.ad-block--kindred { background: #586c80; }.ad-block--open-house { background: #805f58; }.ad-block--blue-hour { background: #4d6979; }.ad-block--good-ritual { background: #756b46; }.ad-block--slowmade { background: #5d6a55; }.ad-block--new-leaf { background: #5e785f; }
+.board-tile::after { background: none; }
+.board-tile--kinfield { background: #49654e; }.board-tile--morrow { background: #925b42; }.board-tile--form-field { background: #425b68; }.board-tile--goodside { background: #8a6e38; }.board-tile--roam { background: #566346; }.board-tile--common-hours { background: #65524e; }.board-tile--sunroom { background: #9e654f; }.board-tile--moss { background: #58645b; }.board-tile--saturday { background: #4e696c; }.board-tile--lune { background: #765464; }.board-tile--terra { background: #756243; }.board-tile--elsewhere { background: #5e586f; }.board-tile--fieldnote { background: #4b6758; }.board-tile--good-form { background: #806147; }.board-tile--pollen { background: #687546; }.board-tile--sunday { background: #547170; }.board-tile--current { background: #5c6278; }.board-tile--brightland { background: #906746; }.board-tile--north-pine { background: #526755; }.board-tile--mellow { background: #805d58; }.board-tile--kin-studio { background: #645f78; }.board-tile--daybreak { background: #8c6c3c; }.board-tile--wilder { background: #526d4c; }.board-tile--small-hours { background: #756357; }.board-tile--kindred { background: #586c80; }.board-tile--open-house { background: #805f58; }.board-tile--blue-hour { background: #4d6979; }.board-tile--good-ritual { background: #756b46; }.board-tile--slowmade { background: #5d6a55; }.board-tile--new-leaf { background: #5e785f; }
 .product-card { box-shadow: none; }.product-card--kinfield { background: #49654e; }.product-card--morrow { background: #925b42; }.product-card--form-field { background: #425b68; }.product-card--goodside { background: #8a6e38; }.product-card--roam { background: #566346; }.product-card--common-hours { background: #65524e; }.product-card--sunroom { background: #9e654f; }.product-card--moss { background: #58645b; }.product-card--saturday { background: #4e696c; }.product-card--lune { background: #765464; }.product-card--terra { background: #756243; }.product-card--elsewhere { background: #5e586f; }.product-card--fieldnote { background: #4b6758; }.product-card--good-form { background: #806147; }.product-card--pollen { background: #687546; }.product-card--sunday { background: #547170; }.product-card--current { background: #5c6278; }.product-card--brightland { background: #906746; }.product-card--north-pine { background: #526755; }.product-card--mellow { background: #805d58; }.product-card--kin-studio { background: #645f78; }.product-card--daybreak { background: #8c6c3c; }.product-card--wilder { background: #526d4c; }.product-card--small-hours { background: #756357; }.product-card--kindred { background: #586c80; }.product-card--open-house { background: #805f58; }.product-card--blue-hour { background: #4d6979; }.product-card--good-ritual { background: #756b46; }.product-card--slowmade { background: #5d6a55; }.product-card--new-leaf { background: #5e785f; }
 .product-card { min-height: 76px; border: 1px solid #e3e8e0; border-radius: 10px; background: #fff; color: #25322d; box-shadow: 0 2px 8px rgb(30 45 36 / 4%); transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
 .product-card:hover { transform: translateY(-1px); border-color: #cbd7cc; box-shadow: 0 5px 16px rgb(30 45 36 / 8%); }
@@ -169,7 +169,7 @@ body, .board-shell, .board, .products-page, .product-form-page, .site-header { b
 .product-price-button { min-height: 36px; border: 1px solid #31473b; border-radius: 7px; background: #31473b; color: #fff; }
 .product-price-button:hover { background: #24382d; }
 .submission-preview { background: #3b5143; box-shadow: none; }.product-form-card, .submission-panel, .submission-aside { background: var(--surface); box-shadow: none; }
-.ad-block, .submission-panel, .submission-aside, .product-form-card, .form-field input, .form-field select, .form-field textarea, .bid-input, .review-button, .product-form button, .add-product-button, .brand-icon, .top-spot, .launch-note, .preview-category, .submission-preview { border-radius: 4px; }
+.board-tile, .submission-panel, .submission-aside, .product-form-card, .form-field input, .form-field select, .form-field textarea, .bid-input, .review-button, .product-form button, .add-product-button, .brand-icon, .top-spot, .launch-note, .preview-category, .submission-preview { border-radius: 4px; }
 
 .product-grid { display: flex; flex-direction: column; gap: 7px; }
 .product-card { display: grid; min-height: 74px; grid-template-columns: 36px 44px minmax(0, 1fr); align-items: center; justify-content: initial; gap: 14px; padding: 10px 14px; }
@@ -306,7 +306,7 @@ body, .board-shell, .board, .products-page, .product-form-page, .site-header { b
 .vote-control--compact .product-vote-button { min-height: clamp(19px, 4.6cqw, 34px); gap: clamp(2px, .7cqw, 7px); padding-inline: clamp(4px, 1.1cqw, 10px); border-color: rgb(255 255 255 / 38%); background: rgb(255 255 255 / 10%); color: white; font-size: clamp(7px, 1.1cqw, 12px); }
 .vote-control--compact .product-vote-button > span:first-child { font-size: 1.2em; }
 .vote-error { position: absolute; z-index: 4; right: 0; bottom: calc(100% + 5px); width: max-content; max-width: min(220px, 70vw); padding: 5px 7px; border-radius: 3px; background: #fff4f1; color: #873b2e; font-size: 9px; white-space: normal; }
-.ad-block .vote-control { max-width: 100%; }
+.board-tile .vote-control { max-width: 100%; }
 .product-card .product-vote-button { border-color: rgb(255 255 255 / 34%); background: rgb(255 255 255 / 11%); color: #fff; }
 .product-card .product-vote-button:hover:not(:disabled) { background: rgb(255 255 255 / 22%); }
 .bid-field-row--preview { margin-top: 12px; padding: 11px 0; }
@@ -395,17 +395,17 @@ body, .board-shell, .board, .products-page, .product-form-page, .site-header { b
   .catalog-page-direction span { font-size: 10px; }
 }
 
-.ad-block-link { position: absolute; z-index: 1; inset: 0; border-radius: inherit; }
-.ad-copy { position: relative; z-index: 2; max-width: calc(100% - clamp(44px, 12cqw, 92px)); }
-.top-spot, .ad-logo { z-index: 2; }
-.ad-spot-button { position: relative; z-index: 3; }
-.ad-spot-button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.ad-spot-button strong { flex: 0 0 auto; }
-.ad-block--compact .ad-copy { max-width: 100%; }
-.ad-block-link:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.board-tile-link { position: absolute; z-index: 1; inset: 0; border-radius: inherit; }
+.tile-copy { position: relative; z-index: 2; max-width: calc(100% - clamp(44px, 12cqw, 92px)); }
+.top-spot, .tile-mark { z-index: 2; }
+.tile-action { position: relative; z-index: 3; }
+.tile-action span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tile-action strong { flex: 0 0 auto; }
+.board-tile--compact .tile-copy { max-width: 100%; }
+.board-tile-link:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 .poster-shell { height: calc(100vh - 68px); height: calc(100dvh - 68px); }
-.poster-block .ad-copy { max-width: calc(100% - clamp(44px, 12cqw, 92px)); }
-.poster-block.ad-block--compact .ad-copy { max-width: 100%; }
+.poster-block .tile-copy { max-width: calc(100% - clamp(44px, 12cqw, 92px)); }
+.poster-block.board-tile--compact .tile-copy { max-width: 100%; }
 .poster-bid-content { display: grid; min-height: 0; flex: 1 1 auto; grid-template-columns: minmax(0, 1fr) minmax(240px, .8fr); gap: 14px; overflow: auto; }
 .poster-bid-panel { display: flex; min-height: 300px; flex-direction: column; align-items: flex-start; padding: clamp(18px, 2.5vw, 34px); border: 1px solid #dfe5dc; border-radius: 4px; background: #fafbf8; }
 .poster-bid-panel h3 { margin: 0; color: #26342d; font-size: clamp(20px, 2vw, 28px); letter-spacing: -.05em; }
@@ -779,7 +779,7 @@ body, .board-shell, .board, .products-page, .product-form-page, .site-header { b
 
 /* Visible edge on every board and poster block. The tile image fills to the
    edge, so an inset ring keeps the border visible over light and dark art. */
-.ad-block, .poster-block {
+.board-tile, .poster-block {
   border: clamp(2px, .28vw, 4px) solid #8fa393;
   border-radius: 0;
   box-shadow: inset 0 0 0 1.5px rgb(28 40 34 / 38%);

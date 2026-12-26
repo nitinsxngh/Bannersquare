@@ -200,18 +200,18 @@ function PosterBlock({ placement, currentBid, onGetSpot }: { placement: BoardPla
   const { ad, x, y, width, height, pixelSize, role } = placement;
   const compact = width < 180 || pixelSize < 100;
   return (
-    <article className={`ad-block ad-block--${ad.theme} poster-block ${compact ? 'ad-block--compact' : ''} ${role ? `ad-block--${role}` : ''}`} style={{ left: x, top: y, width, height }} aria-label={`${ad.companyName}, current bid $${currentBid}`}>
-      {ad.imageUrl && <Image className="ad-block-image" src={`${ad.imageUrl}?auto=format&fit=crop&w=1200&h=1200`} alt="" aria-hidden="true" fill sizes="(max-width: 700px) 50vw, 25vw" unoptimized />}
-      <Link className="ad-block-link" href={`/products/${ad.id}`} aria-label={`View ${ad.companyName} product details`} />
+    <article className={`board-tile board-tile--${ad.theme} poster-block ${compact ? 'board-tile--compact' : ''} ${role ? `board-tile--${role}` : ''}`} style={{ left: x, top: y, width, height }} aria-label={`${ad.companyName}, current bid $${currentBid}`}>
+      {ad.imageUrl && <Image className="board-tile-image" src={`${ad.imageUrl}?auto=format&fit=crop&w=1200&h=1200`} alt="" aria-hidden="true" fill sizes="(max-width: 700px) 50vw, 25vw" unoptimized />}
+      <Link className="board-tile-link" href={`/products/${ad.id}`} aria-label={`View ${ad.companyName} product details`} />
       {role === 'top' && <span className="top-spot">Top spot</span>}
-      <div className="ad-copy">
-        <h2 className="ad-name">{ad.companyName}</h2>
-        <p className="ad-tagline">{ad.tagline}</p>
-        <button className="ad-spot-button" type="button" onClick={onGetSpot} aria-label={`Get ${ad.companyName}’s spot for more than $${currentBid}`}>
+      <div className="tile-copy">
+        <h2 className="tile-name">{ad.companyName}</h2>
+        <p className="tile-tagline">{ad.tagline}</p>
+        <button className="tile-action" type="button" onClick={onGetSpot} aria-label={`Get ${ad.companyName}’s spot for more than $${currentBid}`}>
           {compact ? <><span aria-hidden="true">↗</span><strong>${currentBid}</strong></> : <><span>Get this spot</span><strong>${currentBid}</strong></>}
         </button>
       </div>
-      {!compact && <span className="ad-logo" aria-hidden="true">{ad.initials}</span>}
+      {!compact && <span className="tile-mark" aria-hidden="true">{ad.initials}</span>}
     </article>
   );
 }
